@@ -1,0 +1,27 @@
+name: ChequeTools
+version: '1.0'
+main: com.iafenvoy.cheque.ChequeTools
+api-version: '1.20'
+load: STARTUP
+authors: [IAFEnvoy]
+depend: [Vault]
+
+commands:
+  cheque:
+    description: 'Manage cheques'
+    usage: '/cheque <deposit|withdraw|create> [args]'
+    permission: chequetools
+
+permissions:
+  chequetools:
+    description: 'ChequeTools root command'
+    default: true
+  chequetools.deposit:
+    description: 'Allows depositing money into a cheque'
+    default: true
+  chequetools.withdraw:
+    description: 'Allows withdrawing money from a cheque'
+    default: true
+  chequetools.create:
+    description: 'Allows creating cheques for rewards (OP only)'
+    default: op
